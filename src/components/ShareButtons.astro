@@ -1,6 +1,7 @@
 ---
 import { t, type Lang } from "../i18n";
 import { SHARE_LABELS, SHARE_SERVICES, shareUrls } from "../lib/share";
+import QrButton from "./QrButton.astro";
 interface Props {
   lang: Lang;
   title: string;
@@ -24,6 +25,7 @@ const urls = shareUrls(url, title);
     </li>
   </ul>
 </div>
+<QrButton lang={lang} title={title} url={url} />
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>(".share-native")) {
     if (typeof navigator.share !== "function") continue;

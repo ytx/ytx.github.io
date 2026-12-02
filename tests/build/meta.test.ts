@@ -41,6 +41,15 @@ test("work pages have share buttons", () => {
   expect(read("en/works/green/index.html")).toContain("social-plugins.line.me/lineit/share?url=https%3A%2F%2Fytx.github.io%2Fen%2Fworks%2Fgreen%2F");
   expect(read("index.html")).not.toContain("twitter.com/intent");
 });
+test("work pages have a QR code dialog for their own url", () => {
+  const h = read("works/green/index.html");
+  expect(h).toContain("data-qr-open");
+  expect(h).toMatch(/<dialog[^>]*data-qr-dialog/);
+  expect(h).toContain(">https://ytx.github.io/works/green/</p>");
+  const code = (p: string) => read(p).match(/<path d="(M[^"]+)" fill="#000"/)![1];
+  expect(code("works/green/index.html")).not.toBe(code("works/kaji0/index.html"));
+  expect(code("works/green/index.html")).not.toBe(code("en/works/green/index.html"));
+});
 test("home and about use the default og image at its real size", () => {
   for (const p of ["index.html", "about/index.html", "en/index.html"]) {
     const h = read(p);

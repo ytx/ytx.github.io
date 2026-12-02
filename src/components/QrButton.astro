@@ -1,0 +1,86 @@
+---
+import { t, type Lang } from "../i18n";
+import { qrMatrix, qrPath } from "../lib/qr";
+
+// そのページの URL の QR コードを、ビルド時に SVG にして埋め込む。ボタンでモーダルを開く。
+interface Props {
+  lang: Lang;
+  title: string;
+  url: string;
+}
+const { lang, title, url } = Astro.props;
+const { size, d } = qrPath(qrMatrix(url));
+---
+<div class="qr">
+  <button type="button" class="qr-open" data-qr-open>{t(lang, "share.qrOpen")}</button>
+  <dialog class="qr-dialog" aria-labelledby="qr-title" data-qr-dialog>
+    <h2 id="qr-title">{title}</h2>
+    <svg class="qr-code" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t(lang, "share.qrAlt")} shape-rendering="crispEdges">
+      <rect width={size} height={size} fill="#fff" />
+      <path d={d} fill="#000" />
+    </svg>
+    <p class="qr-url">{url}</p>
+    <button type="button" class="qr-close" data-qr-close>{t(lang, "share.close")}</button>
+  </dialog>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".qr")) {
+    const dialog = root.querySelector<HTMLDialogElement>("[data-qr-dialog]");
+    if (!dialog || typeof dialog.showModal !== "function") continue;
+    root.querySelector("[data-qr-open]")?.addEventListener("click", () => dialog.showModal());
+    root.querySelector("[data-qr-close]")?.addEventListener("click", () => dialog.close());
+    // 背景（ダイアログの外側）を押しても閉じる
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+<style>
+  .qr {
+    margin: 12px 0 0;
+  }
+  button {
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    padding: 4px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--hero-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  button:hover {
+    color: var(--accent);
+  }
+  .qr-dialog {
+    width: min(360px, calc(100vw - 32px));
+    padding: 24px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+  }
+  .qr-dialog::backdrop {
+    background: rgba(74, 63, 54, 0.5);
+  }
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .qr-code {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .qr-url {
+    margin: 12px 0 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+</style>
