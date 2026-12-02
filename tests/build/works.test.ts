@@ -28,7 +28,7 @@ test("green and KAJI pages link to the App Store", () => {
   expect(read("en/works/kaji0/index.html")).toContain("https://apps.apple.com/jp/app/apple-store/id6836195024?pt=129781324&amp;ct=github2026&amp;mt=8");
   expect(read("works/simplepages/index.html")).not.toContain("apps.apple.com");
 });
-test("store badges: green has both, KAJI has only the App Store", () => {
+test("store badges: green and KAJI have both, other works have none", () => {
   const g = read("works/green/index.html");
   expect(g).toContain("https://play.google.com/store/apps/details?id=jp.selekt.green&amp;pcampaignid=web_share");
   expect(g).toContain('alt="App Store からダウンロード"');
@@ -40,7 +40,8 @@ test("store badges: green has both, KAJI has only the App Store", () => {
   expect([...order].sort((a, b) => a - b)).toEqual(order);
   const k = read("works/kaji0/index.html");
   expect(k).toContain('alt="App Store からダウンロード"');
-  expect(k).not.toContain("play.google.com");
+  expect(k).toContain("https://play.google.com/store/apps/details?id=jp.selekt.kajio");
+  expect(read("works/simplepages/index.html")).not.toContain("play.google.com");
 });
 test.skipIf(!fs.existsSync("dist/blog/howto/simplepages-howto/index.html"))("parent work lists how-to posts", () =>
   expect(read("works/simplepages/index.html")).toContain("/blog/howto/simplepages-howto/"));
