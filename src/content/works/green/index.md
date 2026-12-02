@@ -1,6 +1,6 @@
 ---
 title: Happy Green Tiles
-summary: タイルで管理する、やること・記録・タイマー
+summary: なりたい自分に近づくための、TODOフレームワーク
 type: web
 url: https://green.sv4.me/
 appstore: https://apps.apple.com/jp/app/apple-store/id6833692541?pt=129781324&ct=github2026&mt=8

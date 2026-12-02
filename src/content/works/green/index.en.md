@@ -1,6 +1,6 @@
 ---
 title: Happy Green Tiles
-summary: Tiles for to-dos, logs and timers.
+summary: To-do framework for a new you
 ---
 
 Everything you mean to do today becomes a tile on one dashboard. The colour of a tile is its state: red for not started, yellow for in progress, blue while you are waiting on someone else, green once it is done. If every tile is green by the end of the day, it was a good day.

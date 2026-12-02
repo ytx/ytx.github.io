@@ -33,7 +33,7 @@
 ```md
 ---
 title: Happy Green Tiles
-summary: タイルで管理する、やること・記録・タイマー
+summary: なりたい自分に近づくための、TODOフレームワーク
 type: web            # app / web / desktop / tool / device
 access: visit        # 省略可。try / visit / download / source / contact
 url: https://green.sv4.me/
