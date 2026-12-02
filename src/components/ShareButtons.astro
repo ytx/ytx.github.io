@@ -1,0 +1,54 @@
+---
+import { t, type Lang } from "../i18n";
+import { SHARE_LABELS, SHARE_SERVICES, shareUrls } from "../lib/share";
+interface Props {
+  lang: Lang;
+  title: string;
+}
+const { lang, title } = Astro.props;
+const site = Astro.site ?? new URL("https://ytx.github.io");
+const urls = shareUrls(new URL(Astro.url.pathname, site).href, title);
+---
+<div class="share">
+  <span class="share-label" id="share-label">{t(lang, "share.label")}</span>
+  <ul aria-labelledby="share-label">
+    {SHARE_SERVICES.map((s) => (
+      <li>
+        <a href={urls[s]} target="_blank" rel="noopener" data-share={s} aria-label={t(lang, "share.on").replace("{service}", SHARE_LABELS[s])}>{SHARE_LABELS[s]}</a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 32px 0 0;
+  }
+  .share-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--hero-bg);
+    color: var(--text);
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+</style>

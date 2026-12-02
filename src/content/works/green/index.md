@@ -4,6 +4,7 @@ summary: タイルで管理する、やること・記録・タイマー
 type: web
 url: https://green.sv4.me/
 appstore: https://apps.apple.com/jp/app/apple-store/id6833692541?pt=129781324&ct=github2026&mt=8
+playstore: https://play.google.com/store/apps/details?id=jp.selekt.green&pcampaignid=web_share
 note: https://note.com/ytx/m/mf2b659b6b740
 thumbnail: ./thumb.png
 featured: true

@@ -1,0 +1,42 @@
+---
+import { t, type Lang } from "../i18n";
+import type { WorkData } from "../lib/works-core";
+import appStoreJa from "../assets/badges/app-store-ja.svg";
+import appStoreEn from "../assets/badges/app-store-en.svg";
+import googlePlayJa from "../assets/badges/google-play-ja.png";
+import googlePlayEn from "../assets/badges/google-play-en.png";
+
+// Apple / Google の公式バッジ。改変せず、高さだけそろえて並べる。
+interface Props {
+  lang: Lang;
+  data: WorkData;
+}
+const { lang, data } = Astro.props;
+const appStore = lang === "ja" ? appStoreJa : appStoreEn;
+const googlePlay = lang === "ja" ? googlePlayJa : googlePlayEn;
+---
+{data.appstore && (
+  <a class="store-badge" href={data.appstore} target="_blank" rel="noopener">
+    <img src={appStore.src} alt={t(lang, "work.appstore")} width={appStore.width} height={appStore.height} />
+  </a>
+)}
+{data.playstore && (
+  <a class="store-badge" href={data.playstore} target="_blank" rel="noopener">
+    <img src={googlePlay.src} alt={t(lang, "work.playstore")} width={googlePlay.width} height={googlePlay.height} />
+  </a>
+)}
+<style>
+  .store-badge {
+    display: inline-flex;
+    line-height: 0;
+    transition: opacity 0.2s ease;
+  }
+  .store-badge:hover {
+    opacity: 0.85;
+  }
+  .store-badge img {
+    display: block;
+    width: auto;
+    height: 44px;
+  }
+</style>

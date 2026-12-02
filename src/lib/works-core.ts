@@ -17,11 +17,14 @@ export type WorkData = {
   access?: WorkAccess;
   url?: string;
   repo?: string;
-  /** App Store の URL。作品ページに「App Store」ボタンを出す。 */
+  /** App Store / Google Play の URL。作品ページに公式バッジを出す。 */
   appstore?: string;
+  playstore?: string;
   /** note のマガジンの URL。作品ページとトップの note 節からリンクする。 */
   note?: string;
   thumbnail?: ImageMetadata;
+  /** 共有時の画像（og:image）。省くと thumbnail を 1200×630 に切り抜いて使う。 */
+  ogImage?: ImageMetadata;
   screenshots?: ImageMetadata[];
   youtube?: string;
   featured?: boolean;
