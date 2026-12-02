@@ -33,8 +33,17 @@ const crumbs = [
   ...(parent ? [{ label: parent.data.title, href: workUrl(lang, parent.slug) }] : []),
   { label: data.title },
 ];
-const cover = data.ogImage ?? data.thumbnail ?? pickPlaceholder(slug);
-const ogImage = (await getImage({ src: cover, width: 1200, height: 630, fit: "cover", format: "png" })).src;
+const cover = data.thumbnail ?? pickPlaceholder(slug);
+// ogImage は縦横比を保ち、幅 1200 を上限に縮小する（拡大はしない）。無ければサムネイルを 1200×630 に切り抜く。
+const ogWidth = data.ogImage ? Math.min(1200, data.ogImage.width) : 1200;
+const ogHeight = data.ogImage ? Math.round((ogWidth * data.ogImage.height) / data.ogImage.width) : 630;
+const ogImage = (
+  await getImage(
+    data.ogImage
+      ? { src: data.ogImage, width: ogWidth, height: ogHeight, format: "png" }
+      : { src: cover, width: 1200, height: 630, fit: "cover", format: "png" },
+  )
+).src;
 const showRepo = data.repo && primaryAction(data).kind !== "source";
 ---
 <Base
@@ -43,6 +52,8 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
   title={data.title}
   description={data.summary}
   ogImage={ogImage}
+  ogImageWidth={ogWidth}
+  ogImageHeight={ogHeight}
   alternate={workUrl(otherLang(lang), slug)}
 >
   <div class="container">

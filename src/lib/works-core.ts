@@ -23,7 +23,7 @@ export type WorkData = {
   /** note のマガジンの URL。作品ページとトップの note 節からリンクする。 */
   note?: string;
   thumbnail?: ImageMetadata;
-  /** 共有時の画像（og:image）。省くと thumbnail を 1200×630 に切り抜いて使う。 */
+  /** 共有時の画像（og:image）。縦横比を保ち、幅 1200 を上限に縮小する。省くと thumbnail を 1200×630 に切り抜いて使う。 */
   ogImage?: ImageMetadata;
   screenshots?: ImageMetadata[];
   youtube?: string;

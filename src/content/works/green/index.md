@@ -7,6 +7,7 @@ appstore: https://apps.apple.com/jp/app/apple-store/id6833692541?pt=129781324&ct
 playstore: https://play.google.com/store/apps/details?id=jp.selekt.green&pcampaignid=web_share
 note: https://note.com/ytx/m/mf2b659b6b740
 thumbnail: ./thumb.png
+ogImage: ./og.png
 featured: true
 order: 10
 published: 2026-03-01

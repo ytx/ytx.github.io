@@ -23,7 +23,12 @@ test("og tags", () => {
   const h = read("works/green/index.html");
   expect(h).toContain('property="og:title"');
   expect(h).toContain('property="og:image"');
-  expect(h).toContain('property="og:image:width" content="1200"');
+  // green は 1024×500 の専用画像を、切り抜かずそのままの縦横比で使う
+  expect(h).toContain('property="og:image:width" content="1024"');
+  expect(h).toContain('property="og:image:height" content="500"');
+  const s = read("works/simplepages/index.html");
+  expect(s).toContain('property="og:image:width" content="1200"');
+  expect(s).toContain('property="og:image:height" content="630"');
   expect(h).toContain('name="twitter:image"');
 });
 test("work pages have share buttons", () => {
@@ -32,6 +37,13 @@ test("work pages have share buttons", () => {
   expect(h).toContain("https://b.hatena.ne.jp/entry/https://ytx.github.io/works/green/");
   expect(read("en/works/green/index.html")).toContain("linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fytx.github.io%2Fen%2Fworks%2Fgreen%2F");
   expect(read("index.html")).not.toContain("twitter.com/intent");
+});
+test("home and about use the default og image at its real size", () => {
+  for (const p of ["index.html", "about/index.html", "en/index.html"]) {
+    const h = read(p);
+    expect(h).toContain('property="og:image" content="https://ytx.github.io/og-default.png"');
+    expect(h).toContain('property="og:image:height" content="629"');
+  }
 });
 test("404 pages", () => {
   expect(read("404.html")).toContain("ページが見つかりません");
