@@ -30,6 +30,8 @@ export const en: Record<keyof typeof ja, string> = {
   "note.magazine": "Read the magazine",
   "share.label": "Share",
   "share.on": "Share on {service}",
+  "share.more": "More",
+  "share.sheet": "Open the share sheet",
   "post.published": "Published",
   "post.updated": "Updated",
   "work.howto": "How to use",

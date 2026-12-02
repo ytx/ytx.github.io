@@ -34,8 +34,11 @@ test("og tags", () => {
 test("work pages have share buttons", () => {
   const h = read("works/green/index.html");
   expect(h).toContain("https://twitter.com/intent/tweet?url=https%3A%2F%2Fytx.github.io%2Fworks%2Fgreen%2F&amp;text=Happy+Green+Tiles");
-  expect(h).toContain("https://b.hatena.ne.jp/entry/https://ytx.github.io/works/green/");
-  expect(read("en/works/green/index.html")).toContain("linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fytx.github.io%2Fen%2Fworks%2Fgreen%2F");
+  expect(h).not.toContain("b.hatena.ne.jp");
+  expect(h).not.toContain("linkedin.com");
+  expect(h).toContain('data-share="native"');
+  expect(h).toContain('data-url="https://ytx.github.io/works/green/"');
+  expect(read("en/works/green/index.html")).toContain("social-plugins.line.me/lineit/share?url=https%3A%2F%2Fytx.github.io%2Fen%2Fworks%2Fgreen%2F");
   expect(read("index.html")).not.toContain("twitter.com/intent");
 });
 test("home and about use the default og image at its real size", () => {

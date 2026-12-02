@@ -28,6 +28,8 @@ export const ja = {
   "note.magazine": "マガジンを読む",
   "share.label": "共有",
   "share.on": "{service} で共有",
+  "share.more": "その他",
+  "share.sheet": "共有シートを開く",
   "post.published": "公開",
   "post.updated": "更新",
   "work.howto": "使い方",

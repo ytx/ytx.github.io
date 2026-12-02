@@ -15,17 +15,28 @@ const { lang, data } = Astro.props;
 const appStore = lang === "ja" ? appStoreJa : appStoreEn;
 const googlePlay = lang === "ja" ? googlePlayJa : googlePlayEn;
 ---
-{data.appstore && (
-  <a class="store-badge" href={data.appstore} target="_blank" rel="noopener">
-    <img src={appStore.src} alt={t(lang, "work.appstore")} width={appStore.width} height={appStore.height} />
-  </a>
-)}
-{data.playstore && (
-  <a class="store-badge" href={data.playstore} target="_blank" rel="noopener">
-    <img src={googlePlay.src} alt={t(lang, "work.playstore")} width={googlePlay.width} height={googlePlay.height} />
-  </a>
+{(data.appstore || data.playstore) && (
+  <span class="store-badges">
+    {data.appstore && (
+      <a class="store-badge" href={data.appstore} target="_blank" rel="noopener">
+        <img src={appStore.src} alt={t(lang, "work.appstore")} width={appStore.width} height={appStore.height} />
+      </a>
+    )}
+    {data.playstore && (
+      <a class="store-badge" href={data.playstore} target="_blank" rel="noopener">
+        <img src={googlePlay.src} alt={t(lang, "work.playstore")} width={googlePlay.width} height={googlePlay.height} />
+      </a>
+    )}
+  </span>
 )}
 <style>
+  /* 2 つのバッジは折り返しても離れないよう、ひとまとまりにする */
+  .store-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
   .store-badge {
     display: inline-flex;
     line-height: 0;

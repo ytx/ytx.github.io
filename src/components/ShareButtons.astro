@@ -7,7 +7,8 @@ interface Props {
 }
 const { lang, title } = Astro.props;
 const site = Astro.site ?? new URL("https://ytx.github.io");
-const urls = shareUrls(new URL(Astro.url.pathname, site).href, title);
+const url = new URL(Astro.url.pathname, site).href;
+const urls = shareUrls(url, title);
 ---
 <div class="share">
   <span class="share-label" id="share-label">{t(lang, "share.label")}</span>
@@ -17,8 +18,22 @@ const urls = shareUrls(new URL(Astro.url.pathname, site).href, title);
         <a href={urls[s]} target="_blank" rel="noopener" data-share={s} aria-label={t(lang, "share.on").replace("{service}", SHARE_LABELS[s])}>{SHARE_LABELS[s]}</a>
       </li>
     ))}
+    <li>
+      <!-- 端末の共有シートを開く。対応ブラウザでだけ表示する -->
+      <button type="button" class="share-native" data-share="native" data-url={url} data-title={title} aria-label={t(lang, "share.sheet")} hidden>{t(lang, "share.more")}</button>
+    </li>
   </ul>
 </div>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".share-native")) {
+    if (typeof navigator.share !== "function") continue;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      // キャンセルしたときの AbortError は無視する
+      navigator.share({ title: button.dataset.title, url: button.dataset.url }).catch(() => {});
+    });
+  }
+</script>
 <style>
   .share {
     display: flex;
@@ -39,8 +54,13 @@ const urls = shareUrls(new URL(Astro.url.pathname, site).href, title);
     padding: 0;
     list-style: none;
   }
-  a {
+  a,
+  button {
     display: inline-block;
+    border: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
     padding: 4px 16px;
     border-radius: var(--radius-pill);
     background: var(--hero-bg);
@@ -48,7 +68,11 @@ const urls = shareUrls(new URL(Astro.url.pathname, site).href, title);
     font-size: 0.9rem;
     text-decoration: none;
   }
-  a:hover {
+  button[hidden] {
+    display: none;
+  }
+  a:hover,
+  button:hover {
     color: var(--accent);
   }
 </style>

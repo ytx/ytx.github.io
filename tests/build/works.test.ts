@@ -34,6 +34,10 @@ test("store badges: green has both, KAJI has only the App Store", () => {
   expect(g).toContain('alt="App Store からダウンロード"');
   expect(g).toContain('alt="Google Play で手に入れよう"');
   expect(read("en/works/green/index.html")).toContain('alt="Get it on Google Play"');
+  // ボタンの順: サイトを見る → note のマガジン → App Store → Google Play
+  const order = ["サイトを見る", "note.com/ytx/m/", "apps.apple.com", "play.google.com"].map((x) => g.indexOf(x));
+  expect(order.every((n) => n > 0)).toBe(true);
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
   const k = read("works/kaji0/index.html");
   expect(k).toContain('alt="App Store からダウンロード"');
   expect(k).not.toContain("play.google.com");
