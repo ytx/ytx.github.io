@@ -61,12 +61,6 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
     {untranslated && <Notice>{t("en", "untranslated.notice")}</Notice>}
     <h1>{data.title}</h1>
     <p class="summary">{data.summary}</p>
-    <p class="actions">
-      <ActionLink class="btn" lang={lang} data={data} />
-      {data.note && <a class="btn btn-sub" href={data.note} target="_blank" rel="noopener">{t(lang, "work.note")}</a>}
-      <StoreBadges lang={lang} data={data} />
-      {showRepo && <a class="repo" href={data.repo} target="_blank" rel="noopener">{t(lang, "work.repo")}</a>}
-    </p>
     {data.thumbnail && <Image class="hero-img" src={data.thumbnail} alt="" width={1280} height={720} loading="eager" />}
     {data.youtube && <YouTube id={data.youtube} title={data.title} />}
     {data.screenshots && data.screenshots.length > 0 && (
@@ -75,6 +69,12 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
       </div>
     )}
     <div class="prose"><Content /></div>
+    <p class="actions">
+      <ActionLink class="btn" lang={lang} data={data} />
+      {data.note && <a class="btn btn-sub" href={data.note} target="_blank" rel="noopener">{t(lang, "work.note")}</a>}
+      <StoreBadges lang={lang} data={data} />
+      {showRepo && <a class="repo" href={data.repo} target="_blank" rel="noopener">{t(lang, "work.repo")}</a>}
+    </p>
     <ShareButtons lang={lang} title={data.title} />
     {children.length > 0 && (
       <>
@@ -118,7 +118,7 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 20px;
-    margin: 0 0 24px;
+    margin: 24px 0;
   }
   .btn {
     display: inline-block;

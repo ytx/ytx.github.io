@@ -52,3 +52,19 @@ test("404 pages", () => {
   expect(read("404.html")).toContain("ページが見つかりません");
   expect(read("en/404/index.html")).toContain("Page not found");
 });
+
+// フォントは文字の範囲ごとに分割されているので、先読みせず、使う文字の分だけ読み込ませる
+test("fonts are not preloaded and only the used weights are defined", () => {
+  const h = read("works/green/index.html");
+  expect(h).not.toContain('rel="preload"');
+  expect(h).toContain("font-weight:400");
+  expect(h).toContain("font-weight:700");
+  expect(h).not.toContain("font-weight:500");
+});
+// 代替フォントに大きな size-adjust が付くと、Web フォントの読み込み前に英数字のタイトルが一瞬 2 倍以上の大きさで出る
+test("fallback fonts are not scaled up before the web font loads", () => {
+  for (const p of ["index.html", "works/green/index.html"]) {
+    const sizes = [...read(p).matchAll(/size-adjust:\s*([\d.]+)%/g)].map((m) => Number(m[1]));
+    expect(sizes.filter((n) => n > 120)).toEqual([]);
+  }
+});
