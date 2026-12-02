@@ -46,7 +46,7 @@ export const en: Record<keyof typeof ja, string> = {
   "untranslated.badge": "Japanese",
   "untranslated.notice": "This page is available in Japanese only",
   "untranslatedEnOnly.notice": "This page is available in English only",
-  "lang.switch": "日本語",
+  "lang.switch": "JP",
   "notfound.title": "Page not found",
   "notfound.back": "Back to top",
   "footer.copyright": "© yuichi TAKAHASHI 2025-{year}",

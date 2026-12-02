@@ -23,7 +23,7 @@ describe("Header", () => {
     const html = await container.renderToString(Header, { props: { lang: "en", alternate: "/" } });
     expect(html).toContain('href="/en/works/"');
     expect(html).not.toContain('href="/en/blog/"');
-    expect(html).toContain("日本語");
+    expect(html).toContain(">JP<");
   });
 });
 

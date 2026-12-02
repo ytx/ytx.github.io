@@ -44,6 +44,10 @@ test("work pages have share buttons", () => {
 test("work pages have a QR code dialog for their own url", () => {
   const h = read("works/green/index.html");
   expect(h).toContain("data-qr-open");
+  // QR のボタンは共有ボタンと同じ並び（同じ ul）の最後に置く
+  const list = h.slice(h.indexOf('data-share="x"'), h.indexOf("</ul>", h.indexOf('data-share="x"')));
+  expect(list).toContain('data-share="native"');
+  expect(list).toContain("data-qr-open");
   expect(h).toMatch(/<dialog[^>]*data-qr-dialog/);
   expect(h).toContain(">https://ytx.github.io/works/green/</p>");
   const code = (p: string) => read(p).match(/<path d="(M[^"]+)" fill="#000"/)![1];

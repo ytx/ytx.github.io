@@ -23,9 +23,11 @@ const urls = shareUrls(url, title);
       <!-- 端末の共有シートを開く。対応ブラウザでだけ表示する -->
       <button type="button" class="share-native" data-share="native" data-url={url} data-title={title} aria-label={t(lang, "share.sheet")} hidden>{t(lang, "share.more")}</button>
     </li>
+    <li>
+      <QrButton lang={lang} title={title} url={url} />
+    </li>
   </ul>
 </div>
-<QrButton lang={lang} title={title} url={url} />
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>(".share-native")) {
     if (typeof navigator.share !== "function") continue;

@@ -26,5 +26,5 @@ test("otherLang and constants", () => {
 });
 test("lang.switch labels the other language", () => {
   expect(t("ja", "lang.switch")).toBe("EN");
-  expect(t("en", "lang.switch")).toBe("日本語");
+  expect(t("en", "lang.switch")).toBe("JP");
 });
