@@ -61,6 +61,7 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
     {untranslated && <Notice>{t("en", "untranslated.notice")}</Notice>}
     <h1>{data.title}</h1>
     <p class="summary">{data.summary}</p>
+    {data.ogImage && <Image class="promo-img" src={data.ogImage} alt="" width={ogWidth} height={ogHeight} loading="eager" />}
     {data.thumbnail && <Image class="hero-img" src={data.thumbnail} alt="" width={1280} height={720} loading="eager" />}
     {data.youtube && <YouTube id={data.youtube} title={data.title} />}
     {data.screenshots && data.screenshots.length > 0 && (
@@ -95,6 +96,14 @@ const showRepo = data.repo && primaryAction(data).kind !== "source";
   </div>
 </Base>
 <style>
+  /* 宣伝用の画像は切り抜かず、元の縦横比のまま出す */
+  .promo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 16px 0 0;
+    border-radius: var(--radius);
+  }
   .hero-img {
     display: block;
     width: 100%;

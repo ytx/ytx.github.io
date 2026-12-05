@@ -23,9 +23,11 @@ test("og tags", () => {
   const h = read("works/green/index.html");
   expect(h).toContain('property="og:title"');
   expect(h).toContain('property="og:image"');
-  // green は 1024×500 の専用画像を、切り抜かずそのままの縦横比で使う
-  expect(h).toContain('property="og:image:width" content="1024"');
-  expect(h).toContain('property="og:image:height" content="500"');
+  // green は 1717×916 の専用画像を、切り抜かず縦横比を保って幅 1200 に縮める
+  expect(h).toContain('property="og:image:width" content="1200"');
+  expect(h).toContain('property="og:image:height" content="640"');
+  // 同じ画像をページ本文のサムネイルの上にも出す
+  expect(h).toMatch(/<img[^>]*class="promo-img[^>]*>[\s\S]*<img[^>]*class="hero-img/);
   const s = read("works/simplepages/index.html");
   expect(s).toContain('property="og:image:width" content="1200"');
   expect(s).toContain('property="og:image:height" content="630"');
